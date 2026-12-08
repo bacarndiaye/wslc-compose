@@ -1,6 +1,6 @@
 """docker-compose style orchestration for WSL containers (wslc)."""
 
-__version__ = "0.7.1"
+__version__ = "0.7.2"
 
 LABEL_PROJECT = "com.wslc-compose.project"
 LABEL_SERVICE = "com.wslc-compose.service"

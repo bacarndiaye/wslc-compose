@@ -1,13 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.7.2 — 2026-12-08
 
 ### Fixed
-- `extra_hosts: <name>:host-gateway` now points at the Windows host, as on Docker Desktop,
-  through WSLC's host loopback relay (`host.wslc.internal`, wslc ≥ 3.0.5): containers reach
-  services running on Windows, even bound to `127.0.0.1`, as well as published ports, and no
-  session iptables rule is installed any more (#76). Without the relay, the previous bridge
-  gateway and published-port rules are kept.
+- `extra_hosts: <name>:host-gateway` now points at the Windows host, like on Docker Desktop
+  (#76). It uses WSLC's host loopback relay (`host.wslc.internal`, wslc ≥ 3.0.5), so
+  containers can reach services running on Windows, even ones bound to `127.0.0.1`, and still
+  reach published ports. No iptables rule is installed in the session when the relay is
+  there. Without it, the old bridge gateway and published-port rules still apply.
 
 ## 0.7.1 — 2026-11-16
 
