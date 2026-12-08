@@ -96,9 +96,10 @@ def test_extra_hosts_are_applied_after_start(monkeypatch):
 
     args, kwargs = calls[0]
     assert args[:6] == ["exec", "--user", "0", "demo-web-1", "sh", "-c"]
-    assert "/proc/net/route" in args[6]
+    assert "getent hosts host.wslc.internal" in args[6]  # The Windows host, as on Docker Desktop.
+    assert "/proc/net/route" in args[6]  # Bridge gateway fallback without WSLC's host loopback.
     assert "10.0.0.2 db" in args[6]
-    assert "$GW host" in args[6]
+    assert "$HG host" in args[6]
     assert kwargs["check"] is False
 
 

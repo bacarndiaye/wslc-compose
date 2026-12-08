@@ -691,7 +691,7 @@ def test_reconcile_inspects_every_project_container(monkeypatch, key):
     host_gateway.reconcile(_gateway_project(), dry_run=True)
     assert listed == [("demo", True)]
     assert inspected == ["server-id"]
-    assert sessions == [(host_gateway.script("demo", [("172.18.0.1", "tcp", 1521, "172.18.0.3", 1521)]), True)]
+    assert sessions == [(host_gateway.session_script("demo", [("172.18.0.1", "tcp", 1521, "172.18.0.3", 1521)]), True)]
 
 
 def test_reconcile_refuses_when_inventory_cannot_be_inspected(monkeypatch):
@@ -708,7 +708,7 @@ def test_reconcile_with_no_containers_installs_empty_chains(monkeypatch):
     monkeypatch.setattr(engine, "inspect", _fail)
     monkeypatch.setattr(engine, "run_session_script", lambda commands, dry_run=False: sessions.append(commands))
     host_gateway.reconcile(_gateway_project())
-    assert sessions == [host_gateway.script("demo", [])]
+    assert sessions == [host_gateway.session_script("demo", [])]
 
 
 # --- networking --------------------------------------------------------------------

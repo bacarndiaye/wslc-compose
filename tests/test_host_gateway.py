@@ -151,3 +151,38 @@ def test_silent_session_failure_gets_an_actionable_message(monkeypatch, code, te
     with pytest.raises(WslcError, match=text) as info:
         engine.run_session_script("true")
     assert f"exit code {code}" in str(info.value)
+
+
+def test_session_script_skips_compatibility_rules_when_host_loopback_relay_exists():
+    route = ("172.18.0.1", "tcp", 1521, "172.18.0.3", 1521)
+    commands = host_gateway.session_script("demo", [route])
+    relay, _, legacy = commands.partition("exit 0\nfi\n")
+    assert relay.startswith("if getent hosts host.wslc.internal >/dev/null 2>&1; then\n")
+    assert "command -v iptables >/dev/null 2>&1 || exit 0" in relay  # Nothing to clean, nothing required.
+    assert host_gateway.script("demo", [], cleanup=True) in relay
+    assert "DNAT" not in relay
+    assert legacy == host_gateway.script("demo", [route])
+
+
+def test_session_script_runs_both_branches_in_a_posix_shell(tmp_path):
+    """The relay probe falls through to the unchanged legacy script."""
+    import os
+    import shutil
+    import subprocess
+    if os.name == "nt" or not shutil.which("sh"):
+        pytest.skip("needs a POSIX shell running executable stubs")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    log = tmp_path / "log"
+    for tool, body in (("getent", 'exit "$GETENT_RC"'), ("iptables", f'echo "iptables $*" >> {log}; exit 1'),
+                       ("iptables-restore", f"cat >> {log}"), ("flock", "exit 0")):
+        (bin_dir / tool).write_text(f"#!/bin/sh\n{body}\n")
+        (bin_dir / tool).chmod(0o755)
+    commands = host_gateway.session_script("demo", []).replace("/run/", f"{tmp_path}/")
+    env = {"PATH": f"{bin_dir}:/usr/bin:/bin"}
+    relay = subprocess.run(["sh", "-c", commands], env={**env, "GETENT_RC": "0"}, capture_output=True, text=True)
+    assert relay.returncode == 0 and "iptables-restore" not in log.read_text()
+    assert "-N " not in log.read_text()  # Chains are only probed, never created.
+    log.unlink()
+    subprocess.run(["sh", "-c", commands], env={**env, "GETENT_RC": "2"}, capture_output=True, text=True)
+    assert "-N WCGP_" in log.read_text()

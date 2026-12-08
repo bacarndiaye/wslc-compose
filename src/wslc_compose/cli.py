@@ -651,18 +651,31 @@ def _pull_for_command_reset(project: Project, svc: Service, dry_run: bool) -> No
         engine.run(["pull", image])
 
 
+_IPV4 = "/^[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+$/"
+
+
 def _apply_extra_hosts(container: str, hosts: List[str], dry_run: bool) -> None:
-    """Best-effort fallback while wslc has no native --add-host flag."""
+    """Best-effort fallback while wslc has no native --add-host flag.
+
+    `host-gateway` means the Windows host, as on Docker Desktop: the address of WSLC's host
+    loopback relay (`host.wslc.internal`, wslc >= 3.0.5), which reaches services listening
+    on Windows (even on 127.0.0.1) and every published port. Without the relay it falls
+    back to the container's bridge gateway, served by `host_gateway.reconcile`.
+    """
     lines = []
     for entry in hosts:
         host, sep, address = entry.partition(":")
         if not sep or not host.strip() or not address.strip():
             continue
-        addr = "$GW" if address.strip().lower() == "host-gateway" else address.strip()
+        addr = "$HG" if address.strip().lower() == "host-gateway" else address.strip()
         lines.append(f'echo "{addr} {host.strip()}" >> /etc/hosts')
     if lines:
+        name = host_gateway.HOST_LOOPBACK_NAME
         script = (
-            "GW=$(awk '$2 == \"00000000\" { h=$3; for (i=7; i>=1; i-=2) { "
+            f"HG=$(getent hosts {name} 2>/dev/null | awk '$1 ~ {_IPV4} {{ print $1; exit }}'); "
+            f"[ -n \"$HG\" ] || HG=$(nslookup {name} 2>/dev/null | "
+            f"awk '$1 ~ /^Address/ && $NF ~ {_IPV4} {{ a=$NF }} END {{ print a }}'); "
+            "[ -n \"$HG\" ] || HG=$(awk '$2 == \"00000000\" { h=$3; for (i=7; i>=1; i-=2) { "
             "hi=index(\"0123456789ABCDEF\", substr(h,i,1))-1; "
             "lo=index(\"0123456789ABCDEF\", substr(h,i+1,1))-1; "
             "printf \"%s%d\", i==7 ? \"\" : \".\", hi*16+lo } print \"\"; exit }' "
