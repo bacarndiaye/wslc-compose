@@ -8,6 +8,10 @@ import ipaddress
 from wslc_compose import LABEL_PROJECT, LABEL_SERVICE, engine
 from wslc_compose.engine import WslcError
 
+# WSLC's default `session.hostLoopback` name (wslc >= 3.0.5): it resolves, in the session and
+# in its containers, to a relay reaching the Windows host's loopback and published ports.
+HOST_LOOPBACK_NAME = "host.wslc.internal"
+
 
 def requested(project) -> bool:
     return any(entry.partition(":")[2].strip().lower() == "host-gateway"
@@ -107,6 +111,19 @@ def script(project_name: str, routes: list[tuple], cleanup: bool = False) -> str
     return ("\n".join(lines) + "\n").replace("iptables -w -t", "iptables -w 10 -t")
 
 
+def session_script(project_name: str, routes: list[tuple]) -> str:
+    """Install the compatibility rules only when WSLC has no host loopback relay.
+
+    With the relay (wslc >= 3.0.5, `session.hostLoopback` left at its default),
+    `host-gateway` resolves to the Windows host, which already serves published ports:
+    rules left by an earlier run are removed and nothing else is required in the session.
+    """
+    return (f"if getent hosts {HOST_LOOPBACK_NAME} >/dev/null 2>&1; then\n"
+            "command -v iptables >/dev/null 2>&1 || exit 0\n"
+            + script(project_name, [], cleanup=True) + "exit 0\nfi\n"
+            + script(project_name, routes))
+
+
 def reconcile(project, dry_run: bool = False, cleanup: bool = False, previously_enabled: bool = False) -> None:
     enabled = requested(project)
     if not enabled and not previously_enabled:
@@ -120,5 +137,8 @@ def reconcile(project, dry_run: bool = False, cleanup: bool = False, previously_
             if data is None:
                 raise WslcError("cannot verify host-gateway publication inventory")
             records.append(data)
-    commands = script(project.name, mappings(project, records), cleanup)
+    if cleanup:
+        commands = script(project.name, [], cleanup=True)
+    else:
+        commands = session_script(project.name, mappings(project, records))
     engine.run_session_script(commands, dry_run=dry_run)

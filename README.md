@@ -588,25 +588,34 @@ failures, skipped dependents and the exit status are reported.
 
 ### Host gateway and published ports
 
-`extra_hosts: ["host.docker.internal:host-gateway"]` keeps the application's original
-hostnames and published port numbers. WSLC exposes those ports on Windows using different
-internal VM ports; adding the bridge IP to `/etc/hosts` alone does not reproduce Docker's
-published-port hairpin routing. For projects requesting `host-gateway`, the frontend therefore
+`extra_hosts: ["host.docker.internal:host-gateway"]` points the name at the **Windows host**,
+as on Docker Desktop: a container reaches a database or any service running on Windows
+(including one listening only on `127.0.0.1`) and every port published by the project.
+
+The address is WSLC's host loopback relay, `host.wslc.internal` (wslc ≥ 3.0.5, enabled by
+default in the `wslc` CLI; `session.hostLoopback` in `wslc settings`). `wslc-compose` resolves
+that name inside the container after start and writes its address to `/etc/hosts`; no
+iptables rule is needed, and rules left by an earlier version are removed on the next `up`.
+Validated on WSLC 3.0.5.0: a sibling's published port and a Windows service bound to
+`127.0.0.1` both answer through `host.docker.internal`.
+
+Without the relay (wslc < 3.0.5, `hostLoopback: none`, or a renamed host loopback),
+`host-gateway` falls back to the container's bridge gateway. Adding that IP to `/etc/hosts`
+alone does not reproduce Docker's published-port hairpin routing, so the frontend then
 reconciles project-owned IPv4 DNAT/SNAT and forwarding chains inside the native WSLC session.
-TCP/UDP publications with omitted host IP or `0.0.0.0` are supported; explicit loopback/interface
-bindings are not widened. Only running containers owned by the same Compose project are targets.
+TCP/UDP publications with omitted host IP or `0.0.0.0` are supported; explicit
+loopback/interface bindings are not widened. Only running containers owned by the same
+Compose project are targets, and Windows-only host services are not reachable in this mode.
 
 The rules for bridge-network clients are refreshed on apply/start/restart/stop and removed by `down`. Compatible frontends
 use the same owner/chain format and lock, preserve Docker's existing chains and `DOCKER-USER`
-policy, and fail if an existing compatibility chain has a different owner. WSLC 3.0.3.0's
+policy, and fail if an existing compatibility chain has a different owner. WSLC's
 `system session run` and session `iptables`, `iptables-restore` and `flock` are required
 (a failure reports which of these is missing, or that a chain has another owner).
-
-Validated end to end on WSLC 3.0.3.0 (reach a published port from a sibling container,
-idempotent `up`, recreate, stop/start, cleanup by `down`, and a control without the rules
-that is refused): see [`examples/host-gateway`](examples/host-gateway).
-This handles published Compose service ports; it does not proxy arbitrary Windows-only host
-services. `/etc/hosts` writing still uses root after startup until WSLC exposes native `--add-host`.
+This fallback was validated end to end on WSLC 3.0.3.0 (reach a published port from a sibling
+container, idempotent `up`, recreate, stop/start, cleanup by `down`, and a control without the
+rules that is refused): see [`examples/host-gateway`](examples/host-gateway).
+`/etc/hosts` writing still uses root after startup until WSLC exposes native `--add-host`.
 
 ### Compose networks
 
