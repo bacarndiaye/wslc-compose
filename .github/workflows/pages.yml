@@ -23,6 +23,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Release files are served as downloads, which some browsers refuse to play in a page.
+      - run: gh release download v0.7.2 --pattern 'wslc-compose-*.mp4' --dir docs
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
