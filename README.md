@@ -21,9 +21,9 @@ naming, config-drift detection and scaling included.
 
 ## See it in two minutes
 
-[![Compose without Docker Desktop: watch the video](https://raw.githubusercontent.com/bacarndiaye/wslc-compose/main/docs/video-en.png)](https://bacarndiaye.github.io/wslc-compose/#video)
+[![Compose without Docker Desktop: watch the video](https://raw.githubusercontent.com/bacarndiaye/wslc-compose/main/docs/video-en.png)](https://www.youtube.com/watch?v=d5PICJFRAG8)
 
-[Watch in English](https://bacarndiaye.github.io/wslc-compose/#video) · [Regarder en français](https://bacarndiaye.github.io/wslc-compose/#video-fr) — a real run of [`examples/demo`](examples/demo/).
+[Watch in English](https://www.youtube.com/watch?v=d5PICJFRAG8) · [Regarder en français](https://www.youtube.com/watch?v=gzpa6aHur-I) · [without YouTube](https://bacarndiaye.github.io/wslc-compose/#video) — a real run of [`examples/demo`](examples/demo/).
 
 ## Install in one line
 
