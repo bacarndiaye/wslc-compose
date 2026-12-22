@@ -1,0 +1,348 @@
+{
+ "fr": {
+  "frames": 3156,
+  "scenes": [
+   {
+    "id": "gap",
+    "frames": 547,
+    "lines": [
+     {
+      "text": "Windows sait lancer des conteneurs Linux sans Docker Desktop : c'est wslc, la nouvelle commande de WSL, en préversion.",
+      "audio": "audio/fr_gap_0_ba15553d.mp3",
+      "from": 14,
+      "frames": 218
+     },
+     {
+      "text": "Mais elle ne connaît pas Compose. La demande est ouverte chez Microsoft depuis juin.",
+      "audio": "audio/fr_gap_1_d8d72638.mp3",
+      "from": 241,
+      "frames": 135
+     },
+     {
+      "text": "wslc-compose comble ce manque, avec le fichier compose.yaml que vous avez déjà.",
+      "audio": "audio/fr_gap_2_ec114501.mp3",
+      "from": 385,
+      "frames": 140
+     }
+    ]
+   },
+   {
+    "id": "up",
+    "frames": 456,
+    "lines": [
+     {
+      "text": "Voici l'exemple du dépôt : un serveur web, une application et Redis.",
+      "audio": "audio/fr_up_0_d0712e74.mp3",
+      "from": 14,
+      "frames": 113
+     },
+     {
+      "text": "Une commande, wslc-compose up, crée le réseau, le volume, puis les conteneurs dans le bon ordre.",
+      "audio": "audio/fr_up_1_6f6c93fa.mp3",
+      "from": 136,
+      "frames": 168
+     },
+     {
+      "text": "Sur mon PC : 2,6 secondes, avec les images déjà téléchargées.",
+      "audio": "audio/fr_up_2_79e498b5.mp3",
+      "from": 313,
+      "frames": 121
+     }
+    ]
+   },
+   {
+    "id": "page",
+    "frames": 233,
+    "lines": [
+     {
+      "text": "La page répond sur localhost, directement depuis Windows.",
+      "audio": "audio/fr_page_0_dfcec578.mp3",
+      "from": 14,
+      "frames": 91
+     },
+     {
+      "text": "Et l'application joint Redis par son nom, comme avec Docker Compose.",
+      "audio": "audio/fr_page_1_dd0d7e87.mp3",
+      "from": 114,
+      "frames": 97
+     }
+    ]
+   },
+   {
+    "id": "change",
+    "frames": 332,
+    "lines": [
+     {
+      "text": "On change une variable, et on relance la même commande.",
+      "audio": "audio/fr_change_0_4c401aef.mp3",
+      "from": 14,
+      "frames": 78
+     },
+     {
+      "text": "Seule l'application est recréée. Redis et le serveur web continuent de tourner.",
+      "audio": "audio/fr_change_1_23c067aa.mp3",
+      "from": 101,
+      "frames": 133
+     },
+     {
+      "text": "Et l'option scale lance trois copies de l'application.",
+      "audio": "audio/fr_change_2_788881f2.mp3",
+      "from": 243,
+      "frames": 67
+     }
+    ]
+   },
+   {
+    "id": "how",
+    "frames": 325,
+    "lines": [
+     {
+      "text": "Il n'y a ni service en arrière-plan, ni fichier d'état. L'outil traduit votre fichier en commandes wslc ordinaires.",
+      "audio": "audio/fr_how_0_2b92fcf4.mp3",
+      "from": 14,
+      "frames": 198
+     },
+     {
+      "text": "Avec l'option dry-run, il les affiche sans rien lancer.",
+      "audio": "audio/fr_how_1_0f9f4744.mp3",
+      "from": 221,
+      "frames": 82
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "frames": 380,
+    "lines": [
+     {
+      "text": "Builds, secrets, profils, attente des dépendances : l'essentiel de Compose est pris en charge.",
+      "audio": "audio/fr_limits_0_c8691a41.mp3",
+      "from": 14,
+      "frames": 160
+     },
+     {
+      "text": "Pas tout : wslc est encore jeune. Quand une clé n'est pas gérée, un avertissement vous le dit.",
+      "audio": "audio/fr_limits_1_a212fdc3.mp3",
+      "from": 183,
+      "frames": 175
+     }
+    ]
+   },
+   {
+    "id": "install",
+    "frames": 353,
+    "lines": [
+     {
+      "text": "Il vous faut Windows 11, la préversion des conteneurs WSL, et Python 3.9 ou plus récent.",
+      "audio": "audio/fr_install_0_00d93b5e.mp3",
+      "from": 14,
+      "frames": 159
+     },
+     {
+      "text": "Une ligne pour l'installer. Le code est libre, sous licence MIT, sur GitHub.",
+      "audio": "audio/fr_install_1_b377bb5e.mp3",
+      "from": 182,
+      "frames": 149
+     }
+    ]
+   },
+   {
+    "id": "end",
+    "frames": 530,
+    "lines": [
+     {
+      "text": "Si cette vidéo vous a aidé, laissez un like.",
+      "audio": "audio/fr_end_0_b821a4ad.mp3",
+      "from": 14,
+      "frames": 72
+     },
+     {
+      "text": "Dites en commentaire ce que vous voulez lancer avec.",
+      "audio": "audio/fr_end_1_2a50937b.mp3",
+      "from": 95,
+      "frames": 65
+     },
+     {
+      "text": "Et abonnez-vous à Gaindetech pour la suite. Merci, et à bientôt !",
+      "audio": "audio/fr_end_2_7974ca81.mp3",
+      "from": 169,
+      "frames": 129
+     }
+    ]
+   }
+  ]
+ },
+ "en": {
+  "frames": 3359,
+  "scenes": [
+   {
+    "id": "gap",
+    "frames": 599,
+    "lines": [
+     {
+      "text": "Windows can run Linux containers without Docker Desktop, using wslc, the new WSL command, now in preview.",
+      "audio": "audio/en_gap_0_e527f7d4.mp3",
+      "from": 14,
+      "frames": 250
+     },
+     {
+      "text": "But it doesn't know Compose. The request has been open at Microsoft since June.",
+      "audio": "audio/en_gap_1_9f16634d.mp3",
+      "from": 273,
+      "frames": 126
+     },
+     {
+      "text": "wslc-compose fills that gap, with the compose.yaml file you already have.",
+      "audio": "audio/en_gap_2_fb862e29.mp3",
+      "from": 408,
+      "frames": 169
+     }
+    ]
+   },
+   {
+    "id": "up",
+    "frames": 533,
+    "lines": [
+     {
+      "text": "Here is the example from the repository: a web server, an app and Redis.",
+      "audio": "audio/en_up_0_7cc566bb.mp3",
+      "from": 14,
+      "frames": 130
+     },
+     {
+      "text": "One command, wslc-compose up, creates the network, the volume, then the containers in the right order.",
+      "audio": "audio/en_up_1_00d5e64f.mp3",
+      "from": 153,
+      "frames": 214
+     },
+     {
+      "text": "On my PC: 2.6 seconds, with the images already downloaded.",
+      "audio": "audio/en_up_2_092ea048.mp3",
+      "from": 376,
+      "frames": 135
+     }
+    ]
+   },
+   {
+    "id": "page",
+    "frames": 236,
+    "lines": [
+     {
+      "text": "The page answers on localhost, straight from Windows.",
+      "audio": "audio/en_page_0_2420f035.mp3",
+      "from": 14,
+      "frames": 89
+     },
+     {
+      "text": "And the app reaches Redis by name, just like with Docker Compose.",
+      "audio": "audio/en_page_1_59734a08.mp3",
+      "from": 112,
+      "frames": 102
+     }
+    ]
+   },
+   {
+    "id": "change",
+    "frames": 336,
+    "lines": [
+     {
+      "text": "Change one variable, and run the same command again.",
+      "audio": "audio/en_change_0_eb75b4f1.mp3",
+      "from": 14,
+      "frames": 84
+     },
+     {
+      "text": "Only the app is recreated. Redis and the web server keep running.",
+      "audio": "audio/en_change_1_8519efcf.mp3",
+      "from": 107,
+      "frames": 118
+     },
+     {
+      "text": "And the scale option runs three copies of the app.",
+      "audio": "audio/en_change_2_b145935f.mp3",
+      "from": 234,
+      "frames": 80
+     }
+    ]
+   },
+   {
+    "id": "how",
+    "frames": 354,
+    "lines": [
+     {
+      "text": "There is no background service and no state file. The tool turns your file into plain wslc commands.",
+      "audio": "audio/en_how_0_23113847.mp3",
+      "from": 14,
+      "frames": 209
+     },
+     {
+      "text": "With the dry-run option, it prints them without running anything.",
+      "audio": "audio/en_how_1_8f0e4afe.mp3",
+      "from": 232,
+      "frames": 100
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "frames": 427,
+    "lines": [
+     {
+      "text": "Builds, secrets, profiles, waiting for dependencies: most of what you use in Compose is supported.",
+      "audio": "audio/en_limits_0_c88c9353.mp3",
+      "from": 14,
+      "frames": 195
+     },
+     {
+      "text": "Not everything: wslc is still young. When a key isn't supported, a warning tells you.",
+      "audio": "audio/en_limits_1_8c24bdda.mp3",
+      "from": 218,
+      "frames": 187
+     }
+    ]
+   },
+   {
+    "id": "install",
+    "frames": 404,
+    "lines": [
+     {
+      "text": "You need Windows 11, the WSL container preview, and Python 3.9 or newer.",
+      "audio": "audio/en_install_0_cba7baa2.mp3",
+      "from": 14,
+      "frames": 189
+     },
+     {
+      "text": "One line to install it. The code is open source, under the MIT license, on GitHub.",
+      "audio": "audio/en_install_1_a83e205e.mp3",
+      "from": 212,
+      "frames": 170
+     }
+    ]
+   },
+   {
+    "id": "end",
+    "frames": 470,
+    "lines": [
+     {
+      "text": "If this video helped you, leave a like.",
+      "audio": "audio/en_end_0_dfb83984.mp3",
+      "from": 14,
+      "frames": 44
+     },
+     {
+      "text": "Tell us in the comments what you want to run with it.",
+      "audio": "audio/en_end_1_890cdb7e.mp3",
+      "from": 67,
+      "frames": 48
+     },
+     {
+      "text": "And subscribe to Gaindetech for the next one. Thanks, and see you soon!",
+      "audio": "audio/en_end_2_60bb8eb8.mp3",
+      "from": 124,
+      "frames": 114
+     }
+    ]
+   }
+  ]
+ }
+}

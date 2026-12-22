@@ -1,0 +1,30 @@
+[
+ {"id":"gap","lines":[
+  {"fr":"Windows sait lancer des conteneurs Linux sans Docker Desktop : c'est wslc, la nouvelle commande de WSL, en préversion.","frSay":"Windows sait lancer des conteneurs Linux sans Docker Desktop : c'est W S L C, la nouvelle commande de W S L, en préversion.","en":"Windows can run Linux containers without Docker Desktop, using wslc, the new WSL command, now in preview.","enSay":"Windows can run Linux containers without Docker Desktop, using W S L C, the new W S L command, now in preview."},
+  {"fr":"Mais elle ne connaît pas Compose. La demande est ouverte chez Microsoft depuis juin.","en":"But it doesn't know Compose. The request has been open at Microsoft since June."},
+  {"fr":"wslc-compose comble ce manque, avec le fichier compose.yaml que vous avez déjà.","frSay":"W S L C Compose comble ce manque, avec le fichier compose point yamel que vous avez déjà.","en":"wslc-compose fills that gap, with the compose.yaml file you already have.","enSay":"W S L C Compose fills that gap, with the compose dot yammel file you already have."}]},
+ {"id":"up","lines":[
+  {"fr":"Voici l'exemple du dépôt : un serveur web, une application et Redis.","en":"Here is the example from the repository: a web server, an app and Redis."},
+  {"fr":"Une commande, wslc-compose up, crée le réseau, le volume, puis les conteneurs dans le bon ordre.","frSay":"Une commande, W S L C Compose up, crée le réseau, le volume, puis les conteneurs dans le bon ordre.","en":"One command, wslc-compose up, creates the network, the volume, then the containers in the right order.","enSay":"One command, W S L C Compose up, creates the network, the volume, then the containers in the right order."},
+  {"fr":"Sur mon PC : 2,6 secondes, avec les images déjà téléchargées.","en":"On my PC: 2.6 seconds, with the images already downloaded."}]},
+ {"id":"page","lines":[
+  {"fr":"La page répond sur localhost, directement depuis Windows.","en":"The page answers on localhost, straight from Windows."},
+  {"fr":"Et l'application joint Redis par son nom, comme avec Docker Compose.","en":"And the app reaches Redis by name, just like with Docker Compose."}]},
+ {"id":"change","lines":[
+  {"fr":"On change une variable, et on relance la même commande.","en":"Change one variable, and run the same command again."},
+  {"fr":"Seule l'application est recréée. Redis et le serveur web continuent de tourner.","en":"Only the app is recreated. Redis and the web server keep running."},
+  {"fr":"Et l'option scale lance trois copies de l'application.","en":"And the scale option runs three copies of the app."}]},
+ {"id":"how","lines":[
+  {"fr":"Il n'y a ni service en arrière-plan, ni fichier d'état. L'outil traduit votre fichier en commandes wslc ordinaires.","frSay":"Il n'y a ni service en arrière-plan, ni fichier d'état. L'outil traduit votre fichier en commandes W S L C ordinaires.","en":"There is no background service and no state file. The tool turns your file into plain wslc commands.","enSay":"There is no background service and no state file. The tool turns your file into plain W S L C commands."},
+  {"fr":"Avec l'option dry-run, il les affiche sans rien lancer.","frSay":"Avec l'option draï reune, il les affiche sans rien lancer.","en":"With the dry-run option, it prints them without running anything."}]},
+ {"id":"limits","lines":[
+  {"fr":"Builds, secrets, profils, attente des dépendances : l'essentiel de Compose est pris en charge.","frSay":"Bildz, secrets, profils, attente des dépendances : l'essentiel de Compose est pris en charge.","en":"Builds, secrets, profiles, waiting for dependencies: most of what you use in Compose is supported."},
+  {"fr":"Pas tout : wslc est encore jeune. Quand une clé n'est pas gérée, un avertissement vous le dit.","frSay":"Pas tout : W S L C est encore jeune. Quand une clé n'est pas gérée, un avertissement vous le dit.","en":"Not everything: wslc is still young. When a key isn't supported, a warning tells you.","enSay":"Not everything: W S L C is still young. When a key isn't supported, a warning tells you."}]},
+ {"id":"install","lines":[
+  {"fr":"Il vous faut Windows 11, la préversion des conteneurs WSL, et Python 3.9 ou plus récent.","frSay":"Il vous faut Windows 11, la préversion des conteneurs W S L, et Python trois point neuf ou plus récent.","en":"You need Windows 11, the WSL container preview, and Python 3.9 or newer.","enSay":"You need Windows 11, the W S L container preview, and Python three point nine or newer."},
+  {"fr":"Une ligne pour l'installer. Le code est libre, sous licence MIT, sur GitHub.","frSay":"Une ligne pour l'installer. Le code est libre, sous licence M I T, sur Guite-Heub.","en":"One line to install it. The code is open source, under the MIT license, on GitHub.","enSay":"One line to install it. The code is open source, under the M I T license, on GitHub."}]},
+ {"id":"end","hold":7,"lines":[
+  {"fr":"Si cette vidéo vous a aidé, laissez un like.","frSay":"Si cette vidéo vous a aidé, laissez un laïke.","en":"If this video helped you, leave a like."},
+  {"fr":"Dites en commentaire ce que vous voulez lancer avec.","en":"Tell us in the comments what you want to run with it."},
+  {"fr":"Et abonnez-vous à Gaindetech pour la suite. Merci, et à bientôt !","frSay":"Et abonnez-vous à Gaïndé Tech pour la suite. Merci, et à bientôt !","en":"And subscribe to Gaindetech for the next one. Thanks, and see you soon!","enSay":"And subscribe to Gaïndé Tech for the next one. Thanks, and see you soon!"}]}
+]

@@ -19,6 +19,12 @@ and a Docker-compatible API endpoint in [microsoft/WSL#40976](https://github.com
 networks with DNS, named volumes, bind mounts, dependency ordering, project-scoped
 naming, config-drift detection and scaling included.
 
+## See it in two minutes
+
+[![Compose without Docker Desktop: watch the video](https://raw.githubusercontent.com/bacarndiaye/wslc-compose/main/docs/video-en.png)](https://bacarndiaye.github.io/wslc-compose/#video)
+
+[Watch in English](https://bacarndiaye.github.io/wslc-compose/#video) · [Regarder en français](https://bacarndiaye.github.io/wslc-compose/#video-fr) — a real run of [`examples/demo`](examples/demo/).
+
 ## Install in one line
 
 ```console

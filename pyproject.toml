@@ -35,6 +35,9 @@ dev = [
     "pytest-cov>=7.1.0",
 ]
 
+[tool.hatch.build.targets.sdist]
+exclude = ["/video", "/docs/*.png"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/wslc_compose"]
 
